@@ -250,6 +250,13 @@
 
   /* ============ سيرفس وركر ============ */
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    // لما نسخة جديدة من السيرفس وركر تمسك، نعمل ريفريش مرة واحدة عشان التحديث يبان فورًا
+    var refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('sw.js').catch(function () {});
     });

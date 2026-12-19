@@ -1,5 +1,5 @@
 /* سيرفس وركر — بيخلي التطبيق يفتح أوفلاين (الشل بس، الملفات بتفتح أونلاين) */
-var CACHE = 'maktaba-v7';
+var CACHE = 'maktaba-v8';
 var SHELL = [
   './',
   'index.html',
@@ -43,7 +43,7 @@ self.addEventListener('fetch', function (e) {
   // بيانات المكتبة: نت الأول دايمًا، عشان أي تحديث في الملازم يبان من أول فتحة
   if (/\/assets\/data\.js$/.test(url.pathname)) {
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'reload' }).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
           caches.open(CACHE).then(function (c) {
@@ -63,7 +63,7 @@ self.addEventListener('fetch', function (e) {
 
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(function (res) {
+      fetch(req, { cache: 'reload' }).then(function (res) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put('index.html', copy); });
         return res;

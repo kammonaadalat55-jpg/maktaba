@@ -220,22 +220,33 @@
   /* ============ تثبيت التطبيق ============ */
   var installBtn = document.getElementById('install');
   var deferred = null;
+
+  // التطبيق متثبت خلاص؟ يبقى مفيش زرار تثبيت خالص
+  function isStandalone() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      window.navigator.standalone === true;
+  }
+  function hideInstall() {
+    if (installBtn) installBtn.hidden = true;
+  }
+
+  if (isStandalone()) hideInstall();
+
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferred = e;
-    if (installBtn) installBtn.hidden = false;
+    if (installBtn && !isStandalone()) installBtn.hidden = false;
   });
   if (installBtn) {
     installBtn.addEventListener('click', function () {
-      if (!deferred) return;
+      // مفيش برومبت متاح؟ الزرار ملوش لازمة — يتشال بدل ما يفضل ميت
+      if (!deferred) { hideInstall(); return; }
       deferred.prompt();
       deferred = null;
-      installBtn.hidden = true;
+      hideInstall();
     });
   }
-  window.addEventListener('appinstalled', function () {
-    if (installBtn) installBtn.hidden = true;
-  });
+  window.addEventListener('appinstalled', hideInstall);
 
   /* ============ سيرفس وركر ============ */
   if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {

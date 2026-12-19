@@ -287,8 +287,7 @@ window.LIBRARY = {
      "s": "لغة عربية",
      "term": "الترم الأول",
      "note": "",
-     "url": "https://drive.google.com/file/d/1sOhTjkxOEWFaQEAMn6WYM-k0hGuTG7im/view",
-     "shared": true,
+     "shared": false,
      "free": false
     },
     {

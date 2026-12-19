@@ -1,5 +1,5 @@
 /* سيرفس وركر — بيخلي التطبيق يفتح أوفلاين (الشل بس، الملفات بتفتح أونلاين) */
-var CACHE = 'maktaba-v6';
+var CACHE = 'maktaba-v7';
 var SHELL = [
   './',
   'index.html',
@@ -46,7 +46,10 @@ self.addEventListener('fetch', function (e) {
       fetch(req).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+          caches.open(CACHE).then(function (c) {
+            c.put(req, copy.clone());
+            c.put('assets/data.js', copy);
+          });
         }
         return res;
       }).catch(function () {

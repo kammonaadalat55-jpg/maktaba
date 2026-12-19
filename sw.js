@@ -1,5 +1,5 @@
 /* سيرفس وركر — بيخلي التطبيق يفتح أوفلاين (الشل بس، الملفات بتفتح أونلاين) */
-var CACHE = 'maktaba-v2';
+var CACHE = 'maktaba-v3';
 var SHELL = [
   './',
   'index.html',

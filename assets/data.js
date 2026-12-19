@@ -181,22 +181,6 @@ window.LIBRARY = {
      "note": "",
      "shared": false,
      "free": false
-    },
-    {
-     "t": "نماذج المراجعة",
-     "s": "رياضيات",
-     "term": "الترم الأول",
-     "note": "",
-     "shared": false,
-     "free": false
-    },
-    {
-     "t": "امتحانات رياضيات",
-     "s": "رياضيات",
-     "term": "الترم الأول",
-     "note": "سلسلة الوتد",
-     "shared": false,
-     "free": false
     }
    ]
   },
@@ -325,21 +309,6 @@ window.LIBRARY = {
    ]
   },
   {
-   "id": "prim3",
-   "name": "تالتة ابتدائي",
-   "stage": "prim",
-   "files": [
-    {
-     "t": "نماذج استرشادية",
-     "s": "تربية دينية مسيحية",
-     "term": "الترم الأول",
-     "note": "",
-     "shared": false,
-     "free": false
-    }
-   ]
-  },
-  {
    "id": "prim2",
    "name": "تانية ابتدائي",
    "stage": "prim",
@@ -355,29 +324,6 @@ window.LIBRARY = {
     {
      "t": "نماذج استرشادية",
      "s": "تربية دينية إسلامية",
-     "term": "الترم الأول",
-     "note": "",
-     "shared": false,
-     "free": false
-    },
-    {
-     "t": "نماذج استرشادية",
-     "s": "تربية دينية مسيحية",
-     "term": "الترم الأول",
-     "note": "",
-     "shared": false,
-     "free": false
-    }
-   ]
-  },
-  {
-   "id": "prim1",
-   "name": "أولى ابتدائي",
-   "stage": "prim",
-   "files": [
-    {
-     "t": "ملزمة المراجعة",
-     "s": "تربية دينية مسيحية",
      "term": "الترم الأول",
      "note": "",
      "shared": false,

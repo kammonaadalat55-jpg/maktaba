@@ -301,9 +301,9 @@
 
         var body = el('span', 'file-body');
         body.appendChild(el('span', 'file-title', f.t));
+        if (f.note) body.appendChild(el('span', 'file-sub', f.note));
         var meta = el('span', 'file-meta');
         if (f.term) meta.appendChild(el('span', 'pill', f.term));
-        if (f.note) meta.appendChild(el('span', 'file-note', f.note));
         meta.appendChild(el('span', f.free ? 'badge-free' : 'badge-paid', f.free ? 'مجانية' : 'مدفوعة'));
         body.appendChild(meta);
 

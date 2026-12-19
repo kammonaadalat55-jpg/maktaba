@@ -258,6 +258,14 @@ window.LIBRARY = {
      "note": "",
      "shared": false,
      "free": false
+    },
+    {
+     "t": "نماذج استرشادية",
+     "s": "تربية دينية إسلامية",
+     "term": "الترم الأول",
+     "note": "نسخة الأستاذ محمد كمال المصري",
+     "shared": false,
+     "free": false
     }
    ]
   },
@@ -326,6 +334,21 @@ window.LIBRARY = {
      "s": "تربية دينية إسلامية",
      "term": "الترم الأول",
      "note": "",
+     "shared": false,
+     "free": false
+    }
+   ]
+  },
+  {
+   "id": "prim3",
+   "name": "تالتة ابتدائي",
+   "stage": "prim",
+   "files": [
+    {
+     "t": "نماذج استرشادية",
+     "s": "تربية دينية إسلامية",
+     "term": "الترم الأول",
+     "note": "نسخة الأستاذ محمد كمال المصري",
      "shared": false,
      "free": false
     }

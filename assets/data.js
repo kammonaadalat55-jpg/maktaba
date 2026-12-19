@@ -26,7 +26,7 @@ window.LIBRARY = {
      "s": "لغة عربية",
      "term": "الترم الأول",
      "note": "",
-     "url": "https://drive.google.com/file/d/1wHt_z9zSyCXjCvzEPgBdkFcIagh3Sjsx/view",
+     "url": "https://drive.google.com/file/d/1ti2emxn06v1o8BGsz5JAzrg3i0H6PK3r/view",
      "shared": true,
      "free": true
     },
@@ -67,7 +67,7 @@ window.LIBRARY = {
      "s": "لغة عربية",
      "term": "الترم الأول",
      "note": "",
-     "url": "https://drive.google.com/file/d/12tJZmIGLm-mYmHXdWouhTfjU1u6nYwT5/view",
+     "url": "https://drive.google.com/file/d/1x4LtPuqHRd_oiL3P_iS0Bapd2vlGqgXO/view",
      "shared": true,
      "free": true
     },

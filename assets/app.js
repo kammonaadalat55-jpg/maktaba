@@ -258,7 +258,10 @@
       location.reload();
     });
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      // updateViaCache: none — عشان المتصفح ما يقراش sw.js من الكاش، وأي تحديث يبان بسرعة
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+        if (reg && reg.update) reg.update().catch(function () {});
+      }).catch(function () {});
     });
   }
 })();

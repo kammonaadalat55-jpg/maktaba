@@ -1,5 +1,5 @@
 /* سيرفس وركر — بيخلي التطبيق يفتح أوفلاين (الشل بس، الملفات بتفتح أونلاين) */
-var CACHE = 'maktaba-v8';
+var CACHE = 'maktaba-v9';
 var SHELL = [
   './',
   'index.html',
@@ -29,7 +29,16 @@ self.addEventListener('activate', function (e) {
       return Promise.all(keys.map(function (k) {
         return k === CACHE ? null : caches.delete(k);
       }));
-    }).then(function () { return self.clients.claim(); })
+    }).then(function () {
+      return self.clients.claim();
+    }).then(function () {
+      // بعد التحديث: نعمل ريفريش مرة واحدة للصفحات المفتوحة عشان النسخة الجديدة تبان فورًا
+      return self.clients.matchAll({ type: 'window' }).then(function (list) {
+        list.forEach(function (client) {
+          if (client.navigate) client.navigate(client.url).catch(function () {});
+        });
+      });
+    })
   );
 });
 

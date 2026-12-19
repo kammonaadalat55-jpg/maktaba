@@ -46,6 +46,10 @@
 
   var WA_ICON = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z';
 
+  var MAIL_ICON = ['M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z', 'M3.6 6.2 12 12.4l8.4-6.2'];
+
+  var PHONE_ICON = ['M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'];
+
   function waIcon() {
     var svg = document.createElementNS(SVG_NS, 'svg');
     svg.setAttribute('viewBox', '0 0 24 24');
@@ -123,6 +127,7 @@
   /* ============ الرئيسية ============ */
   function renderHome() {
     document.title = 'مكتبة الأستاذ محمد كمال المصري';
+    document.body.classList.remove('about');
     view.textContent = '';
 
     var prep = gradesOf('prep');
@@ -250,6 +255,7 @@
   /* ============ شاشة الصف ============ */
   function renderGrade(grade) {
     document.title = grade.name + ' — مكتبة الأستاذ محمد كمال المصري';
+    document.body.classList.remove('about');
     view.textContent = '';
 
     var back = document.createElement('a');
@@ -339,14 +345,107 @@
     });
   }
 
+  /* ============ عن الأستاذ ============ */
+  function renderAbout() {
+    document.title = 'عن الأستاذ — مكتبة الأستاذ محمد كمال المصري';
+    document.body.classList.add('about');
+    view.textContent = '';
+
+    var back = document.createElement('a');
+    back.className = 'back';
+    back.href = '#/';
+    back.appendChild(el('span', 'arrow', '→'));
+    back.appendChild(el('span', null, 'المكتبة'));
+    view.appendChild(back);
+
+    var hero = el('div', 'about-hero');
+    hero.appendChild(el('h1', null, 'الأستاذ محمد كمال المصري'));
+    hero.appendChild(el('p', null, 'مدرس اللغة العربية للمرحلة الإعدادية'));
+    view.appendChild(hero);
+
+    // الصورة الأساسية: في المكتبة
+    var shotBig = document.createElement('img');
+    shotBig.className = 'photo-hero';
+    shotBig.src = 'assets/photo-library.jpg';
+    shotBig.alt = 'الأستاذ محمد كمال المصري في مكتبته';
+    shotBig.width = 720;
+    shotBig.height = 899;
+    view.appendChild(shotBig);
+
+    // تحتهم: صف صورتين — الاستوديو + الفصل
+    var row = el('div', 'photo-row');
+    [['assets/photo-studio.jpg', 'الأستاذ محمد كمال المصري'], ['assets/photo-class.jpg', 'الأستاذ محمد كمال المصري في الفصل']].forEach(function (pair) {
+      var img = document.createElement('img');
+      img.src = pair[0];
+      img.alt = pair[1];
+      img.loading = 'lazy';
+      img.width = 440;
+      img.height = 549;
+      row.appendChild(img);
+    });
+    view.appendChild(row);
+
+    var card = el('div', 'qcard');
+    card.appendChild(el('h2', null, 'المؤهلات'));
+    [
+      'ليسانس اللغة العربية — كلية الآداب، جامعة عين شمس',
+      'دبلومة تربوية — جامعة عين شمس',
+      'دبلومة تعليم اللغة العربية لغير الناطقين بها'
+    ].forEach(function (q, i) {
+      var row = el('div', 'qrow');
+      row.appendChild(el('span', 'qdot', num(i + 1)));
+      row.appendChild(el('span', null, q));
+      card.appendChild(row);
+    });
+    view.appendChild(card);
+
+    var contact = el('div', 'contact');
+    var wa = document.createElement('a');
+    wa.className = 'c-wa';
+    wa.href = 'https://wa.me/' + LIB.whatsapp + '?text=' + encodeURIComponent('السلام عليكم يا أستاذ محمد');
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.appendChild(waIcon());
+    wa.appendChild(el('span', null, 'واتساب'));
+    contact.appendChild(wa);
+
+    var tel = document.createElement('a');
+    tel.className = 'c-tel';
+    tel.href = 'tel:+' + LIB.whatsapp;
+    tel.appendChild(icon(PHONE_ICON));
+    tel.appendChild(el('span', null, 'اتصال'));
+    contact.appendChild(tel);
+
+    var mail = document.createElement('a');
+    mail.className = 'c-mail';
+    mail.href = 'mailto:kammonaadalat55@gmail.com';
+    mail.appendChild(icon(MAIL_ICON));
+    mail.appendChild(el('span', null, 'الإيميل'));
+    contact.appendChild(mail);
+
+    view.appendChild(contact);
+
+    if (LIB.tagline) view.appendChild(el('p', 'about-note', LIB.tagline));
+  }
+
   /* ============ التوجيه ============ */
+  function setNav(which) {
+    var a = document.getElementById('nav-home');
+    var b = document.getElementById('nav-about');
+    if (a) a.className = which === 'about' ? '' : 'on';
+    if (b) b.className = which === 'about' ? 'on' : '';
+  }
+
   function route() {
-    var m = /^#\/grade\/([a-z0-9]+)$/.exec(location.hash || '');
+    var hash = location.hash || '';
+    if (hash === '#/about') { renderAbout(); setNav('about'); window.scrollTo(0, 0); return; }
+    var m = /^#\/grade\/([a-z0-9]+)$/.exec(hash);
     if (m) {
       var g = gradeById(m[1]);
-      if (g) { renderGrade(g); window.scrollTo(0, 0); return; }
+      if (g) { renderGrade(g); setNav('lib'); window.scrollTo(0, 0); return; }
     }
     renderHome();
+    setNav('lib');
     window.scrollTo(0, 0);
   }
 
@@ -362,11 +461,7 @@
   var nv = document.getElementById('nav-videos');
   if (nv && LIB.youtube) { nv.href = LIB.youtube; nv.target = '_blank'; nv.rel = 'noopener'; }
   var na = document.getElementById('nav-about');
-  if (na) {
-    na.href = 'https://wa.me/' + LIB.whatsapp + '?text=' + encodeURIComponent('السلام عليكم يا أستاذ محمد، عايز أسأل على ملازم');
-    na.target = '_blank';
-    na.rel = 'noopener';
-  }
+  if (na) na.href = '#/about';
 
   /* ============ أوفلاين ============ */
   var offlineBar = document.getElementById('offline');

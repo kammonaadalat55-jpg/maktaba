@@ -1,5 +1,5 @@
 /* سيرفس وركر — أوفلاين للشل، وأي تحديث يوصل من أول فتحة والتطبيق على النت */
-var CACHE = 'maktaba-v10';
+var CACHE = 'maktaba-v11';
 
 var SHELL = [
   './',
@@ -14,7 +14,10 @@ var SHELL = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/favicon.png',
-  'icons/apple-touch-icon.png'
+  'icons/apple-touch-icon.png',
+  'assets/photo-library.jpg',
+  'assets/photo-studio.jpg',
+  'assets/photo-class.jpg'
 ];
 
 /* أغلفة الملازم — تتخزن مع التثبيت عشان الشكل يفضل سليم أوفلاين */
@@ -48,7 +51,7 @@ var COVERS = [
 ];
 
 /* الملفات اللي أي تغيير فيها لازم يبان فورًا: نت الأول دايمًا */
-var FRESH = [/\/assets\/data\.js$/, /\/assets\/app\.js$/, /\/assets\/covers\.js$/, /\/assets\/styles\.css$/];
+var FRESH = [/\/assets\/data\.js$/, /\/assets\/app\.js$/, /\/assets\/covers\.js$/, /\/assets\/styles\.css$/, /\/assets\/photo-[^/]+\.jpg$/];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

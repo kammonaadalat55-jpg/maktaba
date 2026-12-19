@@ -1,5 +1,5 @@
 /* سيرفس وركر — بيخلي التطبيق يفتح أوفلاين (الشل بس، الملفات بتفتح أونلاين) */
-var CACHE = 'maktaba-v5';
+var CACHE = 'maktaba-v6';
 var SHELL = [
   './',
   'index.html',
@@ -39,6 +39,24 @@ self.addEventListener('fetch', function (e) {
 
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // لينكات الدرايف تفتح زي ما هي
+
+  // بيانات المكتبة: نت الأول دايمًا، عشان أي تحديث في الملازم يبان من أول فتحة
+  if (/\/assets\/data\.js$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) {
+          return hit || caches.match('assets/data.js');
+        });
+      })
+    );
+    return;
+  }
 
   if (req.mode === 'navigate') {
     e.respondWith(
